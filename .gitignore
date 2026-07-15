@@ -1,0 +1,18 @@
+# 개인 설정 — example 파일을 복사해서 만드세요
+profile/config.md
+profile/interests.md
+.hermes.md
+HERMES.md
+
+# 런타임 상태 (개인 발송 이력, 리액션, 피규어 캐시)
+state/
+
+# 로컬 작업 파일
+drafts/
+requests/
+*.bak*
+
+# 툴 아티팩트
+.omc/
+.claude/
+__pycache__/
