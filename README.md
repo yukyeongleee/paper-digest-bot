@@ -27,6 +27,19 @@ Key design choices:
 - **All state is plain files** (`state/*.jsonl`, `profile/interests.md`) that the agent reads and edits directly. You can inspect or correct any of it with a text editor.
 - Saturday runs post a weekly top 5–10 reading list instead, synthesized from the week's papers and your reactions.
 
+## Teaching it your taste
+
+React to any digest message — the bot reads these at the start of the next run and
+updates its interest profile accordingly:
+
+| Reaction | Meaning | Weight |
+|---|---|---|
+| ❤️ 🔥 🤩 💯 | strong interest — more of this topic | +2 |
+| 👍 👏 🙌 ⭐ | interest | +1 |
+| 👀 🔖 | want to read — also boosts the paper as a weekly-top candidate | +1 |
+| 👎 😴 🥱 | not interested | −1 |
+| ❌ 🚫 | stop this topic — pushed toward the low-interest list | −2 |
+
 ## Prerequisites
 
 - Linux/macOS machine that stays on (the Hermes gateway runs as a service)

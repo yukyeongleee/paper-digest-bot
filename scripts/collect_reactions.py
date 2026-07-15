@@ -25,9 +25,19 @@ SENT_FILE = PROJECT_ROOT / "state" / "sent-papers.jsonl"
 FEEDBACK_FILE = PROJECT_ROOT / "state" / "feedback.jsonl"
 LOOKBACK_DAYS = 7
 
-# 리액션 → 피드백 방향 해석 (요약 출력용)
-POSITIVE = {"+1", "thumbsup", "heart", "heavy_plus_sign", "star", "fire", "eyes"}
-NEGATIVE = {"-1", "thumbsdown", "heavy_minus_sign"}
+# 리액션 → 피드백 가중치 (요약 출력용; 해석 규칙의 원본은 AGENTS.md)
+WEIGHTS = {
+    # 강한 관심 (+2)
+    "heart": 2, "fire": 2, "star-struck": 2, "100": 2, "heavy_plus_sign": 2,
+    # 관심 (+1)
+    "+1": 1, "thumbsup": 1, "clap": 1, "raised_hands": 1, "star": 1,
+    # 읽어볼 것/보관 (+1, 주간 top 후보 가점)
+    "eyes": 1, "bookmark": 1,
+    # 지루함/관심 없음 (-1)
+    "-1": -1, "thumbsdown": -1, "sleeping": -1, "yawning_face": -1,
+    # 이 주제 그만 (-2)
+    "x": -2, "no_entry_sign": -2, "heavy_minus_sign": -2,
+}
 
 
 def load_token() -> str:
@@ -124,9 +134,8 @@ def main() -> None:
 
     print(f"collected reactions for {len(results)} message(s):")
     for r in results:
-        pos = sum(c for n, c in r["reactions"].items() if n in POSITIVE)
-        neg = sum(c for n, c in r["reactions"].items() if n in NEGATIVE)
-        signal = "+" * pos + "-" * neg if (pos or neg) else "(none)"
+        score = sum(WEIGHTS.get(n, 0) * c for n, c in r["reactions"].items())
+        signal = f"{score:+d}" if r["reactions"] else "(none)"
         print(f"  [{r['interest_group']}] {r['arxiv_id']} {r['title'][:50]}: {signal} {r['reactions']}")
 
 

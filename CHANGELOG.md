@@ -8,6 +8,14 @@ in a **Migration** subsection — check it before pulling a new version onto a r
 
 ## [Unreleased]
 
+### Added
+- Expanded reaction vocabulary with weights: ❤️🔥🤩💯 (+2), 👍👏🙌⭐ (+1),
+  👀🔖 (+1, weekly-top boost), 👎😴🥱 (−1), ❌🚫 (−2)
+
+### Fixed
+- Setup docs: the Slack app additionally needs the `reactions:read` bot scope
+  (not included in the Hermes-generated manifest)
+
 ## [0.1.0] - 2026-07-15
 
 ### Added

@@ -15,8 +15,13 @@ These rules are separate from SOUL.md (personality) and MUST be followed for thi
 
 1. Run `python3 scripts/collect_reactions.py` first to collect reactions on past messages.
    - Based on the latest entries in `state/feedback.jsonl`, update `profile/interests.md`.
-   - 👍/❤️ = strengthen interest, 👎 = weaken. When updating, append one line to the
-     "feedback history" section at the bottom of the file.
+   - Reaction interpretation (weights):
+     - ❤️ 🔥 🤩 💯 = strong interest (+2): more of this topic
+     - 👍 👏 🙌 ⭐ = interest (+1)
+     - 👀 🔖 = want to read (+1) — also boost this paper as a weekly-top candidate
+     - 👎 😴 🥱 = not interested (-1)
+     - ❌ 🚫 = stop this topic (-2): move the topic toward the low-interest list
+   - When updating, append one line to the "feedback history" section at the bottom of the file.
 2. Gather today's paper candidates.
    - alphaXiv trending/hot list (do not rely on keyword search alone)
    - Hugging Face Daily Papers ranking for the day
