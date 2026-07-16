@@ -63,6 +63,8 @@
   (`sent-papers.jsonl` 중복 제거는 주간에 적용하지 않음).
 - 논문이 어느 라운드업/소스에서 왔는지 표기하지 말 것.
 - 논문 제목은 arXiv 링크를 건 하이퍼링크(`<url|제목>`)로.
+- 키워드/필드명은 어색한 국문 번역 대신 **영문 그대로** 쓴다
+  (예: "Agentic Memory", "Long-Context Efficiency").
 - 주간 다이제스트 메시지는 `sent-papers.jsonl`에 기록하지 않는다 (논문 단위 발송이 아님).
 - 발송은 post_digest.py 한 번 호출 (본문 + `thread` 배열). 피규어는 선택.
 

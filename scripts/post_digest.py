@@ -19,12 +19,18 @@ payload 스키마:
 
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+
+
+def mrkdwn(text: str) -> str:
+    """Slack mrkdwn엔 마크다운 리스트 문법이 없다 — 행머리 '- '를 실제 불릿 '• '로 변환."""
+    return re.sub(r"(?m)^(\s*)[-*]\s+", r"\1• ", text)
 
 
 def load_token() -> str:
@@ -122,7 +128,7 @@ def main() -> None:
         main_msg = api(
             "chat.postMessage",
             token,
-            {"channel": channel, "text": payload["text"], "unfurl_links": False},
+            {"channel": channel, "text": mrkdwn(payload["text"]), "unfurl_links": False},
         )
     except Exception as exc:
         sys.exit(f"error: {exc}")
@@ -141,7 +147,7 @@ def main() -> None:
                     token,
                     {
                         "channel": channel,
-                        "text": item["text"],
+                        "text": mrkdwn(item["text"]),
                         "thread_ts": ts,
                         "unfurl_links": False,
                         "unfurl_media": False,

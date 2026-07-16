@@ -66,6 +66,8 @@ On Saturdays, run only step 1 (reactions) as usual, then instead of the daily fl
   (`sent-papers.jsonl` dedup does NOT apply to the weekly digest).
 - Never show which roundup/source a paper came from.
 - Paper titles are hyperlinks to arXiv (`<url|title>`).
+- Keyword/field names stay in English as-is — never awkwardly translated
+  (e.g. "Agentic Memory", "Long-Context Efficiency").
 - Do NOT record the weekly message in `sent-papers.jsonl` (it is not a per-paper send).
 - Send with ONE post_digest.py call (main + `thread` array). Figures optional.
 
