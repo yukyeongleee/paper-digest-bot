@@ -28,7 +28,7 @@ Key design choices:
 - **Exploration seeds**: papers ranked top-3 on HF Daily or alphaXiv are always shared even outside your interests (marked 🌱) — react positively and the topic gets added to your profile.
 - **Influence bonus**: papers mentioned by X accounts you list in `profile/config.md` (e.g. @karpathy, @omarsar0) get a ranking boost.
 - Rankings are read for the most recent *completed* UTC day, so you always get a finalized list, not one still in progress.
-- Saturday runs post a weekly top 5–10 reading list instead, synthesized from the week's papers and your reactions (👀/🔖 boost weekly-top candidacy), plus a note on how your profile shifted.
+- Saturday runs post a weekly digest sourced externally: highlights from recently ended conferences, plus picks from curated roundups (DAIR.AI *Top AI Papers of the Week*, TuringPost, …) — papers you already saw during the week get a fresh recap.
 
 ## Teaching it your taste
 
@@ -39,7 +39,7 @@ updates its interest profile accordingly:
 |---|---|---|
 | ❤️ 🔥 🤩 💯 | strong interest — more of this topic | +2 |
 | 👍 👏 🙌 ⭐ | interest | +1 |
-| 👀 🔖 | want to read — also boosts the paper as a weekly-top candidate | +1 |
+| 👀 🔖 | want to read — good candidate for a weekly-digest recap | +1 |
 | 👎 😴 🥱 | not interested | −1 |
 | ❌ 🚫 | stop this topic — pushed toward the low-interest list | −2 |
 

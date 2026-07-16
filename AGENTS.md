@@ -18,7 +18,7 @@ These rules are separate from SOUL.md (personality) and MUST be followed for thi
    - Reaction interpretation (weights):
      - ❤️ 🔥 🤩 💯 = strong interest (+2): more of this topic
      - 👍 👏 🙌 ⭐ = interest (+1)
-     - 👀 🔖 = want to read (+1) — also boost this paper as a weekly-top candidate
+     - 👀 🔖 = want to read (+1) — good candidate for a recap in the weekly digest
      - 👎 😴 🥱 = not interested (-1)
      - ❌ 🚫 = stop this topic (-2): move the topic toward the low-interest list
    - When updating, append one line to the "feedback history" section at the bottom of the file.
@@ -33,7 +33,9 @@ These rules are separate from SOUL.md (personality) and MUST be followed for thi
    a. **Interest picks (3–5)** — match against `profile/interests.md`; the "low interest"
       section MUST be reflected. Papers mentioned by the influence accounts listed in
       `profile/config.md` get a ranking bonus — verify mentions via web search and cite
-      only confirmed ones in the buzz line.
+      only confirmed ones in the buzz line. Influence-mentioned papers are eligible even
+      if they are NOT from that day's arXiv/ranking — recency is not required for them
+      (still dedup against sent-papers.jsonl).
    b. **Exploration seeds (up to 3)** — papers ranked **top-3 on HF Daily or alphaXiv**
       are ALWAYS shared even if they fall outside the user's interests (skip any already
       chosen in 4a). Use the exploration emoji from `profile/config.md` and write the
@@ -51,13 +53,19 @@ These rules are separate from SOUL.md (personality) and MUST be followed for thi
 
 ## Weekly digest (Saturdays)
 
-On Saturdays, run steps 1 (reactions) as usual, then instead of the daily flow send
-ONE "top 5–10 reads of the week" message (+ thread):
-- Rank this week's sent papers by reactions — 👀/🔖 are an explicit weekly-top boost.
-- Add up to 2 notable papers the week missed (trending during the week but never sent).
-- Thread: one comment per ranked paper (1–2 sentences: why it made the list), and a
-  final comment summarizing how the interest profile shifted this week (what got
-  stronger/weaker, any new topic seeded from exploration papers).
+On Saturdays, run step 1 (reactions) as usual, then instead of the daily flow send
+ONE weekly message (+ thread). This is NOT a reaction-ranked recap of the week's sends —
+source it externally:
+- If a major conference recently ended (or just announced awards/orals/spotlights),
+  lead with its highlighted papers and a trend summary.
+- Select papers from curated weekly roundups: DAIR.AI "Top AI Papers of the Week",
+  TuringPost's weekly digest, and similar weekly postings — cite which roundup(s)
+  each pick came from.
+- Papers already shared in a daily digest MAY appear again — give them a fresh
+  one-line recap (`sent-papers.jsonl` dedup does NOT apply to the weekly digest;
+  papers with 👀/🔖 reactions are good recap candidates).
+- Thread: one comment per paper/trend (1–2 sentences on why it matters) + a final
+  comment with links to the source roundups.
 
 ## Message format
 
