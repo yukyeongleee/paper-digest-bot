@@ -8,7 +8,8 @@ Copy this file to `config.md` and edit for your environment.
 
 ## Slack
 
-- Target channel: `daily-papers` = `C0XXXXXXXXX`  ← replace with your channel ID
+- Daily channel: `daily-papers` = `C0XXXXXXXXX`  ← replace with your channel ID
+- Weekly channel: `weekly-reports` = `C0XXXXXXXXX`  ← replace with your channel ID
 - Output language: English
 
 ## Interest group ↔ emoji mapping

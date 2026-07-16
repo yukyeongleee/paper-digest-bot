@@ -123,8 +123,8 @@ hermes cron create "10 9 * * 1-5" \
   "오늘의 paper digest 임무를 수행하라. 절차·메시지 형식·발송 방법은 이 workdir의 AGENTS.md에 정의되어 있다. AGENTS.md의 '임무' 섹션을 1번부터 순서대로 정확히 수행할 것. 발송은 반드시 scripts/post_digest.py로만 한다." \
   --name daily-papers-digest --workdir "$(pwd)" --deliver local
 hermes cron create "0 9 * * 6" \
-  "이번 주 읽을거리 top 5~10 임무를 수행하라. 이 workdir의 AGENTS.md에 정의된 토요일 절차를 따를 것. 발송은 반드시 scripts/post_digest.py로만 한다." \
-  --name weekly-top-papers --workdir "$(pwd)" --deliver local
+  "주간 다이제스트 임무를 수행하라. 이 workdir의 AGENTS.md '주간 다이제스트' 절차를 정확히 따를 것. 발송은 반드시 scripts/post_digest.py로만 한다." \
+  --name weekly-digest --workdir "$(pwd)" --deliver local
 ```
 
 ### 6. 테스트

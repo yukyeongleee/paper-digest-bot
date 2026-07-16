@@ -8,7 +8,8 @@
 
 ## Slack
 
-- 발송 채널: `daily-papers` = `C0XXXXXXXXX`  ← 자기 채널 ID로 교체
+- 일일 발송 채널: `daily-papers` = `C0XXXXXXXXX`  ← 자기 채널 ID로 교체
+- 주간 발송 채널: `weekly-reports` = `C0XXXXXXXXX`  ← 자기 채널 ID로 교체
 - 언어: 한국어
 
 ## 관심사 그룹 ↔ 이모지 매핑

@@ -13,8 +13,10 @@ in a **Migration** subsection — check it before pulling a new version onto a r
   interests — positive reactions seed new topics into the profile
 - Influence-account mention bonus (accounts configurable in `profile/config.md`)
 - Rankings read for the most recent completed UTC day (recommended daily cron: 09:10 KST)
-- Weekly digest sourced externally: recently-ended-conference highlights + picks from
-  curated roundups (DAIR.AI, TuringPost, …); previously shared papers get re-recapped
+- Weekly digest redesigned as one message + thread in a dedicated weekly channel:
+  Type 1 (conference highlights: trends + 5 notable papers by interest×hype) or
+  Type 2 (union of DAIR.AI / TuringPost weekly picks, keyword-grouped thread comments);
+  re-shared papers marked 👀, no source attribution
 - Influence-mentioned papers eligible regardless of arXiv/ranking recency
 - Expanded reaction vocabulary with weights: ❤️🔥🤩💯 (+2), 👍👏🙌⭐ (+1),
   👀🔖 (+1, weekly-top boost), 👎😴🥱 (−1), ❌🚫 (−2)

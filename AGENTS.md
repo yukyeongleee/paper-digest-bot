@@ -53,19 +53,57 @@ These rules are separate from SOUL.md (personality) and MUST be followed for thi
 
 ## Weekly digest (Saturdays)
 
-On Saturdays, run step 1 (reactions) as usual, then instead of the daily flow send
-ONE weekly message (+ thread). This is NOT a reaction-ranked recap of the week's sends —
-source it externally:
-- If a major conference recently ended (or just announced awards/orals/spotlights),
-  lead with its highlighted papers and a trend summary.
-- Select papers from curated weekly roundups: DAIR.AI "Top AI Papers of the Week",
-  TuringPost's weekly digest, and similar weekly postings — cite which roundup(s)
-  each pick came from.
-- Papers already shared in a daily digest MAY appear again — give them a fresh
-  one-line recap (`sent-papers.jsonl` dedup does NOT apply to the weekly digest;
-  papers with 👀/🔖 reactions are good recap candidates).
-- Thread: one comment per paper/trend (1–2 sentences on why it matters) + a final
-  comment with links to the source roundups.
+On Saturdays, run only step 1 (reactions) as usual, then instead of the daily flow send
+**ONE message + thread**.
+- Channel: the **weekly channel** in `profile/config.md` (not the daily channel).
+- The main message is an overview only; ALL content goes into thread comments —
+  minimize reader fatigue.
+- Pick one of two types: Type 1 when a major conference just ended (or just announced
+  awards/orals/spotlights); Type 2 otherwise.
+
+### Common rules
+- Papers already shared in a daily digest MAY reappear — mark with 👀 + a short recap
+  (`sent-papers.jsonl` dedup does NOT apply to the weekly digest).
+- Never show which roundup/source a paper came from.
+- Paper titles are hyperlinks to arXiv (`<url|title>`).
+- Do NOT record the weekly message in `sent-papers.jsonl` (it is not a per-paper send).
+- Send with ONE post_digest.py call (main + `thread` array). Figures optional.
+
+### Type 1: Conference highlights
+
+Main message:
+```
+🏛️ *{Conference} highlights* — weekly digest
+
+> *TL;DR*: X and Y dominated this {conference}.
+
+*Trends*
+- trend 1 (one line)
+- trend 2 (one line)
+
+*Notable papers*: N — one per thread comment
+```
+- Deriving trends: combine ① topic distribution of the official award/oral/spotlight
+  lists and ② social reception (X write-ups, conference specials in weekly roundups)
+  into 2–4 currents. No speculation — verified only.
+- Selecting the 5 notable papers: `interests.md` match + hype (social buzz, award/oral).
+- Thread: ① 1–2 sentence conference overview ② one comment per paper — `[oral]`/
+  `[best paper]` tag + why it matters in 1–2 sentences ③ last comment: related links.
+
+### Type 2: Weekly roundup
+
+- Selection: the **union** of DAIR.AI "Top AI Papers of the Week" and TuringPost's
+  weekly top N.
+- Main message: 📚 title (with the covered date range) + `>` TL;DR + an overview of
+  the selection. **Never mention paper titles in the main message** — describe
+  field-level currents only.
+- Thread: group the papers by field/keyword, **one comment per keyword**, formatted:
+```
+*Keyword 1: {name}*
+> TL;DR: why this cluster matters this week
+- <arxiv-url|Paper A> — one-line description
+- <arxiv-url|Paper B> — one-line description 👀
+```
 
 ## Message format
 

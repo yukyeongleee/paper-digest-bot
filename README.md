@@ -129,8 +129,8 @@ hermes cron create "10 9 * * 1-5" \
   "Perform today's paper digest mission. The procedure, message format, and delivery method are defined in AGENTS.md in this workdir. Execute the 'Mission' section of AGENTS.md exactly, step by step from 1. Send ONLY via scripts/post_digest.py." \
   --name daily-papers-digest --workdir "$(pwd)" --deliver local
 hermes cron create "0 9 * * 6" \
-  "Perform the weekly 'top 5-10 reads' mission. Follow the Saturday procedure defined in AGENTS.md in this workdir. Send ONLY via scripts/post_digest.py." \
-  --name weekly-top-papers --workdir "$(pwd)" --deliver local
+  "Perform the weekly digest mission. Follow the 'Weekly digest' procedure defined in AGENTS.md in this workdir. Send ONLY via scripts/post_digest.py." \
+  --name weekly-digest --workdir "$(pwd)" --deliver local
 ```
 
 ### 6. Test
