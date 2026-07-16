@@ -25,7 +25,10 @@ Key design choices:
 - **The agent posts through its own script** (`scripts/post_digest.py`), not through Hermes cron delivery. This is what makes the feedback loop possible: the script returns each message's `ts`, which is recorded and later used to poll reactions.
 - **Reactions are batch-polled** (`scripts/collect_reactions.py`) at the start of each run — no always-listening event handler needed. (Hermes' Slack adapter currently ignores reaction events, so polling is the reliable path.)
 - **All state is plain files** (`state/*.jsonl`, `profile/interests.md`) that the agent reads and edits directly. You can inspect or correct any of it with a text editor.
-- Saturday runs post a weekly top 5–10 reading list instead, synthesized from the week's papers and your reactions.
+- **Exploration seeds**: papers ranked top-3 on HF Daily or alphaXiv are always shared even outside your interests (marked 🌱) — react positively and the topic gets added to your profile.
+- **Influence bonus**: papers mentioned by X accounts you list in `profile/config.md` (e.g. @karpathy, @omarsar0) get a ranking boost.
+- Rankings are read for the most recent *completed* UTC day, so you always get a finalized list, not one still in progress.
+- Saturday runs post a weekly top 5–10 reading list instead, synthesized from the week's papers and your reactions (👀/🔖 boost weekly-top candidacy), plus a note on how your profile shifted.
 
 ## Teaching it your taste
 
@@ -122,7 +125,7 @@ conflicts with them. See **Customization** below.
 
 ```bash
 hermes gateway install        # installs a systemd user service (or launchd on macOS)
-hermes cron create "30 8 * * 1-5" \
+hermes cron create "10 9 * * 1-5" \
   "Perform today's paper digest mission. The procedure, message format, and delivery method are defined in AGENTS.md in this workdir. Execute the 'Mission' section of AGENTS.md exactly, step by step from 1. Send ONLY via scripts/post_digest.py." \
   --name daily-papers-digest --workdir "$(pwd)" --deliver local
 hermes cron create "0 9 * * 6" \

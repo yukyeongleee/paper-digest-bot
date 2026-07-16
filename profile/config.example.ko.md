@@ -18,6 +18,15 @@
 - 그룹 A = 🧠
 - 그룹 B = 🔬
 - 그룹 C = 💻
+- 탐색 (관심사 밖 top-3 시드) = 🌱
+
+## Influence 계정 (언급 가산점)
+
+아래 X/트위터 계정이 언급한 논문은 선정 시 가산점. 취향대로 수정하세요.
+
+- @karpathy (Andrej Karpathy)
+- @omarsar0 (elvis / DAIR.AI)
+- @dair_ai (DAIR.AI)
 
 ## 톤 가이드
 

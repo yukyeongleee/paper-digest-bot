@@ -23,12 +23,22 @@ These rules are separate from SOUL.md (personality) and MUST be followed for thi
      - ❌ 🚫 = stop this topic (-2): move the topic toward the low-interest list
    - When updating, append one line to the "feedback history" section at the bottom of the file.
 2. Gather today's paper candidates.
+   - Rankings on HF Daily Papers and alphaXiv are **UTC-based**. Always use the most
+     recently COMPLETED UTC day (= "yesterday" in KST terms) — never an in-progress ranking.
    - alphaXiv trending/hot list (do not rely on keyword search alone)
-   - Hugging Face Daily Papers ranking for the day
+   - Hugging Face Daily Papers ranking for that completed day
    - X/Twitter researcher posts as discovery signals only
 3. Exclude papers already sent, by checking against `state/sent-papers.jsonl`.
-4. Select the top 3–5 papers by matching against `profile/interests.md`. The
-   "low interest" section MUST be reflected in prioritization.
+4. Select papers in two tracks:
+   a. **Interest picks (3–5)** — match against `profile/interests.md`; the "low interest"
+      section MUST be reflected. Papers mentioned by the influence accounts listed in
+      `profile/config.md` get a ranking bonus — verify mentions via web search and cite
+      only confirmed ones in the buzz line.
+   b. **Exploration seeds (up to 3)** — papers ranked **top-3 on HF Daily or alphaXiv**
+      are ALWAYS shared even if they fall outside the user's interests (skip any already
+      chosen in 4a). Use the exploration emoji from `profile/config.md` and write the
+      interest line as `_Exploration: HF Daily #N_`. Positive reactions on these are a
+      signal to ADD a new topic to `interests.md` — they exist to expand the profile.
 5. For each paper, write the message using the template below, extract the concept figure
    with `python3 scripts/extract_figure.py <arxiv_id>`, then send with
    `python3 scripts/post_digest.py` (payload schema in the script's docstring).
@@ -39,8 +49,15 @@ These rules are separate from SOUL.md (personality) and MUST be followed for thi
    `state/sent-papers.jsonl` (one line = one paper, schema below). Never omit `ts` —
    it is required for reaction tracking.
 
-On Saturdays, instead of steps 3–5: synthesize this week's sent papers + reactions +
-this week's trends into a single "top 5–10 reads of the week" message (+ thread).
+## Weekly digest (Saturdays)
+
+On Saturdays, run steps 1 (reactions) as usual, then instead of the daily flow send
+ONE "top 5–10 reads of the week" message (+ thread):
+- Rank this week's sent papers by reactions — 👀/🔖 are an explicit weekly-top boost.
+- Add up to 2 notable papers the week missed (trending during the week but never sent).
+- Thread: one comment per ranked paper (1–2 sentences: why it made the list), and a
+  final comment summarizing how the interest profile shifted this week (what got
+  stronger/weaker, any new topic seeded from exploration papers).
 
 ## Message format
 
@@ -115,4 +132,4 @@ always judge by the LATEST entry per arxiv_id; do not double-count older snapsho
 - Never access `.hermes/`, `.env`, or any token/key files.
 - Never modify files outside `state/` and `profile/` (scripts/ and AGENTS.md are read-only).
 - Never re-send the same paper (always check sent-papers.jsonl).
-- Never send more than 5 papers per day.
+- Never send more than 5 interest picks + 3 exploration papers per day.

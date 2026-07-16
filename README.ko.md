@@ -26,7 +26,10 @@ flowchart LR
 - **발송은 에이전트가 자체 스크립트로** (`scripts/post_digest.py`) 합니다. Hermes cron delivery를 쓰지 않는 이유: 스크립트가 메시지의 `ts`를 반환하고, 이걸 기록해둬야 나중에 리액션을 조회할 수 있습니다. 피드백 루프의 전제 조건입니다.
 - **리액션은 배치 폴링** (`scripts/collect_reactions.py`) — 매 실행 시작 시 최근 메시지들의 리액션을 읽습니다. 상시 리스너가 필요 없습니다. (Hermes Slack 어댑터는 현재 리액션 이벤트를 무시하므로 폴링이 확실한 방법입니다.)
 - **상태는 전부 플레인 파일** (`state/*.jsonl`, `profile/interests.md`) — 에이전트가 직접 읽고 고칩니다. 사람이 텍스트 에디터로 열어 확인·수정할 수 있습니다.
-- 토요일에는 한 주 논문 + 리액션을 종합한 주간 읽을거리 top 5~10을 보냅니다.
+- **탐색 시드**: HF Daily 또는 alphaXiv top-3 논문은 관심사 밖이어도 항상 공유합니다(🌱 표시) — 긍정 리액션을 남기면 그 주제가 프로필에 새로 추가됩니다.
+- **Influence 가산점**: `profile/config.md`에 등록한 X 계정(@karpathy, @omarsar0 등)이 언급한 논문은 선정 시 가점을 받습니다.
+- 랭킹은 항상 *마감 완료된* UTC 날짜 기준으로 읽습니다 — 진행 중인 랭킹이 아닌 확정 목록.
+- 토요일에는 한 주 논문 + 리액션(👀/🔖는 주간 top 가점)을 종합한 주간 읽을거리 top 5~10과 이번 주 프로필 변화 요약을 보냅니다.
 
 ## 리액션으로 취향 가르치기
 
@@ -116,7 +119,7 @@ example 파일들을 복사하세요.
 
 ```bash
 hermes gateway install        # systemd user 서비스 설치 (macOS는 launchd)
-hermes cron create "30 8 * * 1-5" \
+hermes cron create "10 9 * * 1-5" \
   "오늘의 paper digest 임무를 수행하라. 절차·메시지 형식·발송 방법은 이 workdir의 AGENTS.md에 정의되어 있다. AGENTS.md의 '임무' 섹션을 1번부터 순서대로 정확히 수행할 것. 발송은 반드시 scripts/post_digest.py로만 한다." \
   --name daily-papers-digest --workdir "$(pwd)" --deliver local
 hermes cron create "0 9 * * 6" \

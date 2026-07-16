@@ -18,6 +18,15 @@ The emoji shown in front of each message title. Maps 1:1 to the groups in `inter
 - Group A = 🧠
 - Group B = 🔬
 - Group C = 💻
+- Exploration (top-3 seeds outside your interests) = 🌱
+
+## Influence accounts (mention bonus)
+
+Papers mentioned by these X/Twitter accounts get a ranking bonus. Edit to taste.
+
+- @karpathy (Andrej Karpathy)
+- @omarsar0 (elvis / DAIR.AI)
+- @dair_ai (DAIR.AI)
 
 ## Tone guide
 

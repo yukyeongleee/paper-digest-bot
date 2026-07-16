@@ -9,6 +9,12 @@ in a **Migration** subsection — check it before pulling a new version onto a r
 ## [Unreleased]
 
 ### Added
+- Exploration seeds: HF Daily / alphaXiv top-3 papers always shared (🌱), even outside
+  interests — positive reactions seed new topics into the profile
+- Influence-account mention bonus (accounts configurable in `profile/config.md`)
+- Rankings read for the most recent completed UTC day (recommended daily cron: 09:10 KST)
+- Weekly digest procedure fleshed out: reaction-ranked top 5–10, missed-papers section,
+  weekly profile-shift summary
 - Expanded reaction vocabulary with weights: ❤️🔥🤩💯 (+2), 👍👏🙌⭐ (+1),
   👀🔖 (+1, weekly-top boost), 👎😴🥱 (−1), ❌🚫 (−2)
 
