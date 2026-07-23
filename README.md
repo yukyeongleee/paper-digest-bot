@@ -100,7 +100,7 @@ Create a channel (e.g. `#daily-papers`), `/invite` the bot, and note the channel
 ### 4. Clone and personalize this repo
 
 ```bash
-git clone https://github.com/<you>/paper-digest && cd paper-digest
+git clone https://github.com/yukyeongleee/paper-digest-bot && cd paper-digest-bot
 cp profile/config.example.md   profile/config.md      # set your channel ID, emoji per group, tone
 cp profile/interests.example.md profile/interests.md  # replace with YOUR research interests
 cp SOUL.example.md ~/.hermes/SOUL.md                  # agent personality (optional but recommended)

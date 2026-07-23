@@ -100,7 +100,7 @@ SLACK_ALLOWED_USERS=U...        # 내 Slack 멤버 ID
 ### 4. 레포 클론 + 개인화
 
 ```bash
-git clone https://github.com/<you>/paper-digest && cd paper-digest
+git clone https://github.com/yukyeongleee/paper-digest-bot && cd paper-digest-bot
 cp AGENTS.ko.md .hermes.md                               # 한국어 운영 규칙 활성화 (AGENTS.md 오버라이드)
 cp profile/config.example.ko.md   profile/config.md     # 채널 ID, 그룹별 이모지, 톤
 cp profile/interests.example.ko.md profile/interests.md # 내 연구 관심사로 교체
