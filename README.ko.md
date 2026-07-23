@@ -154,7 +154,7 @@ hermes cron run daily-papers-digest
 - **cron이 안 돌았음** — gateway 동작 확인 (`systemctl --user status hermes-gateway`), `hermes cron list`로 다음 실행 시각 확인. `systemctl --user` 연결이 안 되면 `XDG_RUNTIME_DIR=/run/user/$(id -u) systemctl --user ...`로.
 - **같은 논문이 두 번 올라옴** — `state/sent-papers.jsonl`이 지워지지 않았는지 확인. 이 파일이 중복 방지의 원본입니다.
 - **리액션이 선정에 반영 안 됨** — 리액션은 *다음 실행 시작 시점*에 읽히고, `sent-papers.jsonl`에 기록된 최근 7일 메시지만 대상입니다. `collect_reactions.py`가 `missing_scope`를 출력하면 Slack 앱에 `reactions:read` 스코프를 추가하고 재설치하세요.
-- **macOS: 첫 전송에서 `SSL: CERTIFICATE_VERIFY_FAILED`** — 스크립트는 표준 라이브러리 `urllib`을 사용하며, 이는 Python의 CA 번들에 의존합니다. python.org 배포판 Python에는 이 번들이 기본으로 설치되지 않아, 첫 Slack/arXiv HTTPS 호출이 `unable to get local issuer certificate`로 실패합니다. 사용 중인 Python에 번들을 설치해 해결하세요: `/Applications/Python\ 3.x/Install\ Certificates.command` 실행(버전에 맞게 조정) 또는 `pip install certifi`. 그런 다음 다시 실행하세요.
+- **macOS: 첫 전송에서 `SSL: CERTIFICATE_VERIFY_FAILED`** — 스크립트는 표준 라이브러리 `urllib`을 사용하며, 이는 Python의 CA 번들에 의존합니다. python.org 배포판 Python에는 인증서 설치 프로그램이 포함되어 있지만 자동으로 실행되지는 않아, 실행하기 전까지는 첫 Slack/arXiv HTTPS 호출이 `unable to get local issuer certificate`로 실패합니다. 사용 중인 Python에 번들을 설치해 해결하세요: `"/Applications/Python 3.x/Install Certificates.command"` 실행(버전에 맞게 조정) 또는 `python3 -m pip install certifi`. 그런 다음 다시 실행하세요.
 
 ## 레포 구조
 
