@@ -160,6 +160,7 @@ The core contract (don't break these): the agent must post via `scripts/post_dig
 - **Cron didn't fire** — check the gateway is running (`systemctl --user status hermes-gateway`) and `hermes cron list` for the next-run time. If `systemctl --user` can't connect, try `XDG_RUNTIME_DIR=/run/user/$(id -u) systemctl --user ...`.
 - **Same paper posted twice** — check `state/sent-papers.jsonl` wasn't deleted; it is the dedup source of truth.
 - **Reactions not affecting selection** — reactions are read at the *start of the next run*, and only for messages listed in `sent-papers.jsonl` (last 7 days). If `collect_reactions.py` prints `missing_scope`, add the `reactions:read` scope and reinstall the Slack app.
+- **macOS: `SSL: CERTIFICATE_VERIFY_FAILED` on first send** — the scripts use stdlib `urllib`, which relies on your Python's CA bundle. On a python.org Python that bundle isn't installed by default, so the first Slack/arXiv HTTPS call fails with `unable to get local issuer certificate`. Fix it by installing the bundle for your Python: run `/Applications/Python\ 3.x/Install\ Certificates.command` (adjust the version), or `pip install certifi`. Then re-run.
 
 ## Repo layout
 
