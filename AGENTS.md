@@ -28,6 +28,12 @@ These rules are separate from SOUL.md (personality) and MUST be followed for thi
    - alphaXiv trending/hot list (do not rely on keyword search alone)
    - Hugging Face Daily Papers ranking for that completed day
    - X/Twitter researcher posts as discovery signals only
+   - **(optional) Zotero library adapter** — if configured, run `python3 scripts/zotero_source.py`.
+     If it exits 0 with a valid JSON array, treat those papers as ADDITIONAL candidates that
+     still must pass the normal interest / low-interest selection in step 4a — do NOT auto-pick
+     them just because they were returned. If it errors or prints `[]`, ignore it and proceed
+     with the other sources. When you do select one, you MAY note the library similarity (its
+     `nearest_lib`) in the *Buzz* line or a thread comment; use the paper's normal group emoji.
 3. Exclude papers already sent, by checking against `state/sent-papers.jsonl`.
 4. Select papers in two tracks:
    a. **Interest picks (3–5)** — match against `profile/interests.md`; the "low interest"
@@ -177,7 +183,8 @@ always judge by the LATEST entry per arxiv_id; do not double-count older snapsho
 
 ## Forbidden
 
-- Never access `.hermes/`, `.env`, or any token/key files.
+- Never access `.hermes/`, `.env`, or any token/key files. (The provided `scripts/*.py` may
+  READ credentials from env / `~/.hermes/.env` — e.g. `zotero_source.py` — but you must not.)
 - Never modify files outside `state/` and `profile/` (scripts/ and AGENTS.md are read-only).
 - Never re-send the same paper (always check sent-papers.jsonl).
 - Never send more than 5 interest picks + 3 exploration papers per day.

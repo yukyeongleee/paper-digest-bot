@@ -40,3 +40,17 @@ Writing style for thread comments. Swap in your own reference style if you like.
 - Open with a hook: "This team starts from the question ...", "The interesting part is ..."
 - Numbers always come with context: add one clause on why the number matters.
 - Addressing the reader is fine: "Worth a look if you work on ..."
+
+## Zotero adapter (optional)
+
+Off by default. Connect once with `python3 scripts/zotero_setup.py` (or ask Hermes to
+"connect my Zotero") — it stores a **read-only** key in `~/.hermes/.env`. When set, the daily
+run pulls a few extra candidates that match your Zotero library (privacy: titles + abstracts
+are sent to OpenRouter for embedding). Tunables (env vars, all optional, sensible defaults):
+
+- `ZOTERO_HALF_LIFE_DAYS` (default 60) — recency half-life; recently-added papers weigh more
+- `ZOTERO_LOOKBACK_DAYS` (default 7) — how fresh the arXiv candidates must be
+- `ZOTERO_TOPK` (default 5) — how many library candidates to supply per run
+- `ZOTERO_COLLECTION` — restrict to one Zotero collection key (default: whole library)
+- `ZOTERO_MAX_LIBRARY_ITEMS` (default 400) / `ZOTERO_CANDIDATE_CAP` (default 200) — safety caps
+- `ZOTERO_MIN_SCORE` (default 0) — drop candidates below this library-similarity score

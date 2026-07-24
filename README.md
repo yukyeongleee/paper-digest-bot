@@ -153,6 +153,22 @@ Watch your channel. First run has no reaction history, so it selects purely from
 
 The core contract (don't break these): the agent must post via `scripts/post_digest.py` and record the returned `ts` into `state/sent-papers.jsonl` — that's what powers dedup and the reaction feedback loop.
 
+## Optional: connect Zotero
+
+Off by default — skip this entirely if you don't use Zotero. When connected, the daily run
+adds a few extra candidates that match **your Zotero library** (via embeddings), on top of the
+trending sources. Setup is one paste:
+
+```bash
+python3 scripts/zotero_setup.py     # or just tell Hermes: "connect my Zotero"
+```
+
+It opens the key page, takes a **read-only** API key (your user ID is auto-detected), verifies
+the connection, and writes the credentials to `~/.hermes/.env`. Privacy: your library's titles
+and abstracts are sent to OpenRouter for embedding. See the **Zotero adapter** block in
+`profile/config.example.md` for optional tunables. The daily agent only *reads* these keys —
+`zotero_setup.py` is the only thing that writes them.
+
 ## Troubleshooting
 
 - **Figure appears mid-thread instead of first** — `post_digest.py` waits (best-effort, up to 30 s) for Slack's async file share to land before posting the next comment. Under an unusually slow share the figure can still land late; if you modify the script, keep that wait.
@@ -174,6 +190,8 @@ scripts/
   post_digest.py           # posts message + figure + thread, returns ts
   collect_reactions.py     # polls reactions on recent messages
   extract_figure.py        # pulls the concept figure from arXiv HTML
+  zotero_source.py         # (optional) library-relevant arXiv candidates via embeddings
+  zotero_setup.py          # (optional) one-time Zotero connect helper
 state/                     # runtime state (gitignored): sent log, feedback log, figures
 ```
 

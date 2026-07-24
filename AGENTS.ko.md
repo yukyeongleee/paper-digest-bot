@@ -29,6 +29,11 @@
    - alphaXiv trending/hot 리스트 (키워드 검색에만 의존하지 말 것)
    - 해당 마감일의 Hugging Face Daily Papers 랭킹
    - X/트위터 연구자 포스팅은 발견 신호로만 사용
+   - **(선택) Zotero 라이브러리 어댑터** — 설정돼 있으면 `python3 scripts/zotero_source.py` 실행.
+     exit 0 + 유효한 JSON 배열이면 그 논문들을 **추가 후보**로 취급하되, 4a단계의 일반
+     관심사/낮은관심 선정을 그대로 통과해야 한다 — 반환됐다는 이유만으로 자동 선정하지 말 것.
+     에러가 나거나 `[]`이면 무시하고 다른 소스로 진행. 선정 시 라이브러리 유사도(`nearest_lib`)를
+     *주목도* 줄이나 스레드 댓글에 언급해도 좋다. 이모지는 논문의 정상 그룹 이모지를 쓴다.
 3. `state/sent-papers.jsonl`과 대조해 이미 보낸 논문을 제외한다.
 4. 논문을 두 트랙으로 선정한다:
    a. **관심사 선정 (3~5편)** — `profile/interests.md` 매칭, "낮은 관심" 섹션 반드시 반영.
@@ -170,7 +175,8 @@ post_digest.py payload의 `thread` 배열 순서가 곧 댓글 순서다. 구성
 
 ## 금지사항
 
-- `.hermes/`, `.env`, 토큰/키 파일 접근 금지.
+- `.hermes/`, `.env`, 토큰/키 파일 접근 금지. (제공된 `scripts/*.py`는 env / `~/.hermes/.env`에서
+  자격증명을 **읽을 수 있음** — 예: `zotero_source.py` — 하지만 에이전트 본인은 접근 금지.)
 - `state/`, `profile/` 외 파일 수정 금지 (scripts/, AGENTS.md는 읽기만).
 - 같은 논문 재발송 금지 (sent-papers.jsonl 확인 필수).
 - 하루 관심사 5편 + 탐색 3편 초과 발송 금지.
