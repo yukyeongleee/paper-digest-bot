@@ -109,7 +109,10 @@ def zotero_get(path, key, params=None):
         f"{ZOTERO_API}{path}{q}",
         headers={"Zotero-API-Version": "3", "Zotero-API-Key": key},
     )
-    return _http(req)
+    try:
+        return _http(req)
+    except urllib.error.HTTPError as e:
+        raise HardFail(f"Zotero API error {e.code} — check ZOTERO_API_KEY (read access) and ZOTERO_USER_ID")
 
 
 # ---------------- Zotero library ----------------
