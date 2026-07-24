@@ -52,5 +52,9 @@ are sent to OpenRouter for embedding). Tunables (env vars, all optional, sensibl
 - `ZOTERO_LOOKBACK_DAYS` (default 7) — how fresh the arXiv candidates must be
 - `ZOTERO_TOPK` (default 5) — how many library candidates to supply per run
 - `ZOTERO_COLLECTION` — restrict to one Zotero collection key (default: whole library)
+- `ZOTERO_ARXIV_CATEGORIES` (default `cs.CL,cs.LG,cs.AI,cs.CV,stat.ML`) — recent papers are
+  pulled broadly from these arXiv categories, then ranked by library similarity (embeddings do
+  the filtering, so no keyword tuning needed)
 - `ZOTERO_MAX_LIBRARY_ITEMS` (default 400) / `ZOTERO_CANDIDATE_CAP` (default 200) — safety caps
-- `ZOTERO_MIN_SCORE` (default 0) — drop candidates below this library-similarity score
+- `ZOTERO_MIN_SCORE` (default 0.40) — drop candidates below this library-similarity score
+  (observed: relevant papers ≈0.5+, unrelated ≈0.3)

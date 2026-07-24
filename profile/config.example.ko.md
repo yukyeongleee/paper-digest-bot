@@ -52,5 +52,7 @@
 - `ZOTERO_LOOKBACK_DAYS` (기본 7) — arXiv 후보의 신선도(최근 며칠)
 - `ZOTERO_TOPK` (기본 5) — 실행당 공급할 라이브러리 후보 수
 - `ZOTERO_COLLECTION` — 특정 컬렉션 key로 제한 (기본: 전체 라이브러리)
+- `ZOTERO_ARXIV_CATEGORIES` (기본 `cs.CL,cs.LG,cs.AI,cs.CV,stat.ML`) — 이 카테고리의 최근 논문을
+  넓게 가져와 라이브러리 유사도로 랭킹(필터는 임베딩이 하므로 키워드 튜닝 불필요)
 - `ZOTERO_MAX_LIBRARY_ITEMS` (기본 400) / `ZOTERO_CANDIDATE_CAP` (기본 200) — 안전 상한
-- `ZOTERO_MIN_SCORE` (기본 0) — 이 유사도 미만 후보는 제외
+- `ZOTERO_MIN_SCORE` (기본 0.40) — 이 유사도 미만 후보는 제외 (관측: 관련≈0.5+, 무관≈0.3)

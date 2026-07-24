@@ -81,40 +81,40 @@ class TestScoring(unittest.TestCase):
         self.assertEqual(sc, 0.0)
 
 
-class TestInterestParsing(unittest.TestCase):
-    def test_excludes_low_interest_and_history(self, tmp=None):
-        import tempfile, os
-        content = (
-            "# 프로필\n\n## 그룹 A\n"
-            "- tree-structured code generation\n"
-            "- diffusion language models\n"
-            "## 낮은 관심\n"
-            "- should be excluded application study\n"
-            "## 피드백 반영 이력\n"
-            "- 2026-07-23: created\n"
+class TestCategoryQuery(unittest.TestCase):
+    def test_builds_or_of_categories(self):
+        self.assertEqual(zs.build_category_query(["cs.CL", "cs.LG"]), "cat:cs.CL OR cat:cs.LG")
+
+
+class TestFetchCandidates(unittest.TestCase):
+    def test_date_cutoff_exclude_and_pagination_stop(self):
+        from datetime import datetime, timedelta, timezone
+        now = datetime.now(timezone.utc)
+        recent = (now - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        old = (now - timedelta(days=400)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        feed = (
+            '<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">'
+            f'<entry><id>http://arxiv.org/abs/2607.00001v1</id><title>recent A</title>'
+            f'<summary>sum</summary><published>{recent}</published></entry>'
+            f'<entry><id>http://arxiv.org/abs/2607.00002v1</id><title>recent B</title>'
+            f'<summary>sum</summary><published>{recent}</published></entry>'
+            f'<entry><id>http://arxiv.org/abs/2500.00003v1</id><title>old C</title>'
+            f'<summary>sum</summary><published>{old}</published></entry></feed>'
         )
-        d = tempfile.mkdtemp()
-        p = Path(d) / "interests.md"
-        p.write_text(content, encoding="utf-8")
-        orig = zs.INTERESTS_PATH
-        zs.INTERESTS_PATH = p
+        calls = {"n": 0}
+
+        def fake_http(req, timeout=30, retries=3):
+            calls["n"] += 1
+            return 200, {}, feed.encode()
+
+        orig = zs._http
+        zs._http = fake_http
         try:
-            kws = zs.load_interest_keywords()
+            cands = zs.fetch_candidates("cat:cs.LG", 7, {"2607.00002"}, 50)
         finally:
-            zs.INTERESTS_PATH = orig
-        self.assertIn("tree-structured code generation", kws)
-        self.assertIn("diffusion language models", kws)
-        self.assertFalse(any("excluded" in k for k in kws))
-        self.assertFalse(any("2026-07-23" in k for k in kws))
-
-
-class TestBuildQueries(unittest.TestCase):
-    def test_groups_into_or_queries(self):
-        kws = ["a phrase one", "b phrase two", "c phrase three", "d phrase four"]
-        qs = zs.build_queries(kws, [])
-        self.assertLessEqual(len(qs), zs.MAX_ARXIV_QUERIES)
-        self.assertIn('all:"a phrase one"', qs[0])
-        self.assertIn(" OR ", qs[0])
+            zs._http = orig
+        self.assertEqual([c["arxiv_id"] for c in cands], ["2607.00001"])  # B excluded, C past cutoff
+        self.assertEqual(calls["n"], 1)  # short page (3<100) → stop after one fetch
 
 
 class TestEmbedBatching(unittest.TestCase):

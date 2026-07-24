@@ -28,7 +28,6 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CACHE_PATH = PROJECT_ROOT / "state" / "zotero-embeddings.json"
 SENT_PATH = PROJECT_ROOT / "state" / "sent-papers.jsonl"
-INTERESTS_PATH = PROJECT_ROOT / "profile" / "interests.md"
 
 ZOTERO_API = "https://api.zotero.org"
 ARXIV_API = "https://export.arxiv.org/api/query"
@@ -43,8 +42,7 @@ EMBED_CHAR_CAP = 8000          # 항목당 임베딩 입력 문자 상한
 EMBED_BATCH_ITEMS = 64
 EMBED_BATCH_CHARS = 90000
 ARXIV_DELAY_S = 3.0            # arXiv 요청 간 대기 (API 예절)
-ARXIV_MAX_RESULTS = 50
-MAX_ARXIV_QUERIES = 3
+ARXIV_MAX_RESULTS = 100
 WANTED_TYPES = {"journalArticle", "conferencePaper", "preprint", "report", "thesis"}
 ARXIV_ID_RE = re.compile(r"\b(\d{4}\.\d{4,5})(v\d+)?\b")
 ATOM = "{http://www.w3.org/2005/Atom}"
@@ -293,42 +291,11 @@ def library_vectors(lib, key):
 
 # ---------------- Candidate pool (arXiv) ----------------
 
-def load_interest_keywords():
-    if not INTERESTS_PATH.exists():
-        return []
-    out, skip = [], False
-    for line in INTERESTS_PATH.read_text(encoding="utf-8").splitlines():
-        s = line.strip()
-        if s.startswith("#"):
-            low = s.lower()
-            skip = any(t in s for t in ("낮은 관심",)) or any(
-                t in low for t in ("low interest", "low-interest", "이력", "history", "feedback", "반영"))
-            continue
-        if skip:
-            continue
-        if s.startswith("- ") or s.startswith("* "):
-            kw = s[2:].replace("**", "").strip().strip('"')
-            # 영어 위주 키워드만 arXiv 검색에 유효
-            if 3 <= len(kw) <= 120 and sum(c.isascii() and c.isalpha() for c in kw) >= 3:
-                out.append(kw)
-    return out
-
-
-def build_queries(interest_kws, recent_titles):
-    phrases = list(interest_kws)
-    if len(phrases) < 3:
-        for t in recent_titles[:4]:
-            short = " ".join(t.split()[:6])
-            if short:
-                phrases.append(short)
-    phrases = phrases[:9]
-    queries = []
-    for i in range(0, len(phrases), 3):
-        chunk = phrases[i:i + 3]
-        queries.append(" OR ".join(f'all:"{p}"' for p in chunk))
-        if len(queries) >= MAX_ARXIV_QUERIES:
-            break
-    return queries
+def build_category_query(categories):
+    """넓은 recall 쿼리 — 관련 카테고리의 최근 논문을 모으고, 관련성 필터는 임베딩이 한다.
+    interest 문구를 exact-phrase로 검색하면(예: "non-autoregressive / ... generation")
+    거의 매칭이 없어 후보가 0이 되므로 쓰지 않는다."""
+    return " OR ".join(f"cat:{c}" for c in categories)
 
 
 def parse_atom(body):
@@ -357,34 +324,45 @@ def parse_atom(body):
     return papers
 
 
-def fetch_candidates(queries, lookback_days, exclude, cap):
+def fetch_candidates(query, lookback_days, exclude, cap):
+    """submittedDate 내림차순으로 페이지네이션하며 lookback 창 안의 논문을 cap까지 모은다.
+    정렬이 desc라 cutoff보다 오래된 논문을 만나면 이후는 전부 오래됨 → 중단."""
     cutoff = datetime.now(timezone.utc).timestamp() - lookback_days * 86400
     pool, seen = {}, set()
-    for qi, q in enumerate(queries):
-        if qi > 0:
-            time.sleep(ARXIV_DELAY_S)
+    start = 0
+    while len(pool) < cap:
         params = urllib.parse.urlencode({
-            "search_query": q, "start": 0, "max_results": ARXIV_MAX_RESULTS,
+            "search_query": query, "start": start, "max_results": ARXIV_MAX_RESULTS,
             "sortBy": "submittedDate", "sortOrder": "descending",
         })
         try:
             _, _, body = _http(urllib.request.Request(f"{ARXIV_API}?{params}"), timeout=45)
-            for p in parse_atom(body):
-                aid = p["arxiv_id"]
-                if aid in seen or aid in exclude:
-                    continue
-                try:
-                    dt = datetime.fromisoformat(p["published_dt"].replace("Z", "+00:00"))
-                    if dt.timestamp() < cutoff:
-                        continue
-                except ValueError:
-                    pass  # 날짜 파싱 실패해도 후보로 유지
-                seen.add(aid)
-                pool[aid] = p
-                if len(pool) >= cap:
-                    return list(pool.values())
-        except Exception as e:  # noqa: BLE001 — 쿼리 하나 실패는 나머지에 영향 없음
-            eprint(f"warn: arXiv query {qi} failed, skipping: {e}")
+            entries = parse_atom(body)
+        except Exception as e:  # noqa: BLE001 — arXiv 실패는 지금까지 모은 후보로 진행
+            eprint(f"warn: arXiv fetch failed at start={start}: {e}")
+            break
+        if not entries:
+            break
+        stop = False
+        for p in entries:
+            aid = p["arxiv_id"]
+            if aid in seen or aid in exclude:
+                continue
+            try:
+                dt = datetime.fromisoformat(p["published_dt"].replace("Z", "+00:00"))
+                if dt.timestamp() < cutoff:
+                    stop = True
+                    break
+            except ValueError:
+                pass  # 날짜 파싱 실패해도 후보로 유지
+            seen.add(aid)
+            pool[aid] = p
+            if len(pool) >= cap:
+                break
+        if stop or len(entries) < ARXIV_MAX_RESULTS:
+            break
+        start += ARXIV_MAX_RESULTS
+        time.sleep(ARXIV_DELAY_S)
     return list(pool.values())
 
 
@@ -443,9 +421,9 @@ def run():
     max_lib = env_int("ZOTERO_MAX_LIBRARY_ITEMS", 400)
     cand_cap = env_int("ZOTERO_CANDIDATE_CAP", 200)
     try:
-        min_score = float(env("ZOTERO_MIN_SCORE", "0.0"))
+        min_score = float(env("ZOTERO_MIN_SCORE", "0.40"))  # 관련≈0.5+ / 무관≈0.3 사이 기본 floor
     except ValueError:
-        min_score = 0.0
+        min_score = 0.40
     collection = env("ZOTERO_COLLECTION")
 
     lib = fetch_library(zkey, zuid, collection=collection, cap=max_lib)
@@ -460,16 +438,11 @@ def run():
     lib_titles = [it["title"] for it in lib]
     lib_ids = {it["arxiv_id"] for it in lib if it["arxiv_id"]}
 
-    interest_kws = load_interest_keywords()
-    recent_titles = [it["title"] for it in lib[:8]]  # dateAdded desc → 최신
-    queries = build_queries(interest_kws, recent_titles)
-    if not queries:
-        eprint("no usable interest/library queries — nothing to search.")
-        print("[]")
-        return 0
-
+    categories = [c.strip() for c in env(
+        "ZOTERO_ARXIV_CATEGORIES", "cs.CL,cs.LG,cs.AI,cs.CV,stat.ML").split(",") if c.strip()]
+    query = build_category_query(categories)
     exclude = lib_ids | load_sent_ids()
-    cands = fetch_candidates(queries, lookback, exclude, cand_cap)
+    cands = fetch_candidates(query, lookback, exclude, cand_cap)
     if not cands:
         eprint("no fresh arXiv candidates in window.")
         print("[]")
