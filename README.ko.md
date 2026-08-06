@@ -147,6 +147,20 @@ hermes cron run daily-papers-digest
 
 깨면 안 되는 핵심 계약: 발송은 반드시 `scripts/post_digest.py`로 하고, 반환된 `ts`를 `state/sent-papers.jsonl`에 기록할 것 — 중복 방지와 리액션 피드백 루프가 여기에 걸려 있습니다.
 
+## 선택: Zotero 연결
+
+기본 꺼짐 — Zotero를 안 쓰면 통째로 건너뛰세요. 연결하면 매일 실행 때 트렌딩 소스에 더해
+**당신 Zotero 라이브러리**와 가까운 추가 후보 몇 편을 임베딩으로 끌어옵니다. 셋업은 붙여넣기 한 번:
+
+```bash
+python3 scripts/zotero_setup.py     # 또는 Hermes에게 "Zotero 연결해줘"
+```
+
+키 페이지를 열고 **읽기 전용** API 키를 받아(user ID는 자동 감지), 연결을 확인한 뒤
+`~/.hermes/.env`에 자격증명을 저장합니다. 프라이버시: 라이브러리의 제목·초록이 임베딩을 위해
+OpenRouter로 전송됩니다. 튜너블은 `profile/config.example.ko.md`의 **Zotero 어댑터** 블록 참고.
+매일 도는 에이전트는 이 키를 *읽기만* 하며, 쓰는 건 `zotero_setup.py`뿐입니다.
+
 ## 트러블슈팅
 
 - **피규어가 댓글 1이 아니라 중간에 붙음** — `post_digest.py`가 Slack의 비동기 파일 공유가 스레드에 붙을 때까지 최대 30초 대기(best-effort)한 후 다음 댓글을 올립니다. 공유가 비정상적으로 느리면 늦게 붙을 수 있습니다. 스크립트를 수정한다면 이 대기 로직을 유지하세요.
@@ -168,6 +182,8 @@ scripts/
   post_digest.py           # 본문+피규어+스레드 발송, ts 반환
   collect_reactions.py     # 최근 메시지 리액션 폴링
   extract_figure.py        # arXiv HTML에서 컨셉 피규어 추출
+  zotero_source.py         # (선택) 임베딩으로 라이브러리 연관 arXiv 후보 공급
+  zotero_setup.py          # (선택) Zotero 1회 연결 헬퍼
 state/                     # 런타임 상태 (gitignore): 발송 로그, 피드백 로그, 피규어
 ```
 

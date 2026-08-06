@@ -40,3 +40,19 @@
 - 첫 문장이 훅: "이 팀은 ~라는 질문에서 출발합니다", "재미있는 건 ~입니다" 같이.
 - 수치는 맥락과 함께: 숫자가 왜 의미 있는지 한 마디 붙인다.
 - 독자에게 말 걸어도 좋다: "~하는 분들은 한번 볼 만합니다."
+
+## Zotero 어댑터 (선택)
+
+기본 꺼짐. `python3 scripts/zotero_setup.py`로 한 번만 연결하면(또는 Hermes에게 "Zotero 연결해줘")
+**읽기 전용** 키가 `~/.hermes/.env`에 저장됩니다. 설정되면 매일 실행 때 당신 Zotero 라이브러리와
+가까운 추가 후보 몇 편을 끌어옵니다(프라이버시: 제목·초록이 임베딩 위해 OpenRouter로 전송됨).
+튜너블(env 변수, 전부 선택·기본값 있음):
+
+- `ZOTERO_HALF_LIFE_DAYS` (기본 60) — 최근성 반감기; 최근 담은 논문일수록 크게 반영
+- `ZOTERO_LOOKBACK_DAYS` (기본 7) — arXiv 후보의 신선도(최근 며칠)
+- `ZOTERO_TOPK` (기본 5) — 실행당 공급할 라이브러리 후보 수
+- `ZOTERO_COLLECTION` — 특정 컬렉션 key로 제한 (기본: 전체 라이브러리)
+- `ZOTERO_ARXIV_CATEGORIES` (기본 `cs.CL,cs.LG,cs.AI,cs.CV,stat.ML`) — 이 카테고리의 최근 논문을
+  넓게 가져와 라이브러리 유사도로 랭킹(필터는 임베딩이 하므로 키워드 튜닝 불필요)
+- `ZOTERO_MAX_LIBRARY_ITEMS` (기본 400) / `ZOTERO_CANDIDATE_CAP` (기본 200) — 안전 상한
+- `ZOTERO_MIN_SCORE` (기본 0.40) — 이 유사도 미만 후보는 제외 (관측: 관련≈0.5+, 무관≈0.3)
