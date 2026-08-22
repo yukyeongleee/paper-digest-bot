@@ -11,6 +11,16 @@ These rules are separate from SOUL.md (personality) and MUST be followed for thi
 
 (If either is missing, tell the user to copy it from `profile/*.example.md` and stop.)
 
+## Headless cron constraints (read first)
+
+This bot runs as a headless Hermes cron job with no human present to approve commands. The sandbox **hard-blocks** some tools regardless of YOLO mode — do NOT retry a blocked call, use the allowed path instead:
+
+- Do NOT use the `execute_code` tool (arbitrary local Python is disabled in cron). Never run inline Python via `python3 -c` (or other inline-execution shortcuts) either.
+- Gather candidates (HF Daily, alphaXiv, arXiv metadata, X mentions) with the built-in web search / fetch tools — never raw `curl`/`wget` in the terminal.
+- All URLs must be **https**. Never use `http://` (e.g. `https://export.arxiv.org`, not `http://`).
+- To send: build the `post_digest.py` payload with the `write_file` tool (save it under `state/`), then run it, e.g. `python3 scripts/post_digest.py < state/payload.json`. Use the `terminal` tool ONLY to run the provided `scripts/*.py` and basic file reads.
+- Append each sent paper's `ts` as one JSON line to `state/sent-papers.jsonl` (append only — never overwrite existing history), via a file write, not `execute_code`.
+
 ## Mission
 
 1. Run `python3 scripts/collect_reactions.py` first to collect reactions on past messages.

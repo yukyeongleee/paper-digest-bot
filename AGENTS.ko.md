@@ -12,6 +12,16 @@
 
 (둘 다 없으면 `profile/*.example.md`를 복사해 만들라고 안내하고 중단할 것.)
 
+## 헤드리스 cron 제약 (먼저 읽을 것)
+
+이 봇은 명령을 승인할 사람이 없는 헤드리스 Hermes cron job으로 실행된다. 샌드박스는 YOLO 모드와 무관하게 일부 도구를 **하드 블록**한다 — 막힌 호출을 재시도하지 말고, 허용된 경로를 쓸 것:
+
+- `execute_code` 도구를 쓰지 말 것 (cron에서 임의 로컬 Python은 비활성화됨). `python3 -c`(또는 그 밖의 인라인 실행 방식)로 인라인 Python을 실행하는 것도 금지.
+- 후보 수집(HF Daily, alphaXiv, arXiv 메타데이터, X 언급)은 내장 웹 검색 / fetch 도구로 할 것 — 터미널에서 raw `curl`/`wget` 금지.
+- 모든 URL은 **https**여야 한다. `http://`를 쓰지 말 것 (예: `http://`가 아니라 `https://export.arxiv.org`).
+- 발송: `post_digest.py` payload를 `write_file` 도구로 만들어(`state/` 아래 저장) 예: `python3 scripts/post_digest.py < state/payload.json`로 실행한다. `terminal` 도구는 제공된 `scripts/*.py` 실행과 기본 파일 읽기에만 쓸 것.
+- 보낸 논문의 `ts`는 `state/sent-papers.jsonl`에 JSON 한 줄로 append한다 (기존 이력을 덮어쓰지 말고 append만) — `execute_code`가 아니라 파일 쓰기로.
+
 ## 임무
 
 1. `python3 scripts/collect_reactions.py`를 먼저 실행해 지난 메시지들의 리액션을 수집한다.
